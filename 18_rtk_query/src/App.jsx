@@ -1,10 +1,10 @@
-
+import AllProducts from "./components/AllProducts"
 
 function App() {
 
   return (
     <>
-      <div>Hello</div>
+      <AllProducts />
     </>
   )
 }
