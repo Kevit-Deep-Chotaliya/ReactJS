@@ -32,10 +32,12 @@ const CollectionPage = () => {
                 {collection.map((item, idx) => {
                     return <div key={idx}>
                         <CollectionCard item={item} />
+                    <h1>Colection page is now visible to users</h1>
                     </div>
                 })}
             </div>
         </div>
+
     )
 }
 
