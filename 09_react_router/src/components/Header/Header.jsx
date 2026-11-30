@@ -42,7 +42,7 @@ export default function Header() {
                                 </NavLink>
                             </li>
 
-                             <li>
+                            <li>
                                 <NavLink
                                     to="/about"
                                     className={({ isActive }) =>
@@ -53,7 +53,7 @@ export default function Header() {
                                 </NavLink>
                             </li>
 
-                             <li>
+                            <li>
                                 <NavLink
                                     to="/contact"
                                     className={({ isActive }) =>
@@ -64,7 +64,7 @@ export default function Header() {
                                 </NavLink>
                             </li>
 
-                             <li>
+                            <li>
                                 <NavLink
                                     to="/user/:userId"
                                     className={({ isActive }) =>
@@ -74,8 +74,8 @@ export default function Header() {
                                     User
                                 </NavLink>
                             </li>
-                            
-                             <li>
+
+                            <li>
                                 <NavLink
                                     to="/github"
                                     className={({ isActive }) =>

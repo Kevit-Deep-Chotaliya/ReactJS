@@ -36,7 +36,7 @@ export const todoSlice = createSlice({
             state.editingTodo = null
         },
         setEditingTodo: (state, action) => {
-            state.editingTodo = action.payload
+            state.editingTodo = action.payload;
         }
     }
 })
