@@ -8,7 +8,7 @@ function PostList() {
             const res = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=15");
             return res.json();
         },
-        staleTime: 1000 * 60,
+        staleTime: 1000 * 8,
         gcTime: 1000 * 5,
         refetchOnWindowFocus: true,
         refetchOnReconnect: true

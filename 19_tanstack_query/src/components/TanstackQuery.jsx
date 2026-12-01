@@ -6,14 +6,13 @@ async function fetchPosts() {
         "https://jsonplaceholder.typicode.com/posts?_limit=15"
     );
     return res.json();
-
 }
 
 const TanstackQuery = () => {
 
     const [isLoadData, setIsLoadData] = useState(false);
 
-    const { data: posts, isLoading, error, refetch} = useQuery({
+    const { data: posts, isLoading, error, refetch } = useQuery({
         queryKey: ["posts"],
         queryFn: fetchPosts,
         enabled: isLoadData
