@@ -1,10 +1,14 @@
+import AddNewProduct from "./components/AddNewProduct"
 import AllProducts from "./components/AllProducts"
+import SpecificProduct from "./components/SpecificProduct"
 
 function App() {
 
   return (
     <>
-      <AllProducts />
+      {/* <AllProducts /> */}
+      {/* < SpecificProduct />   */}
+      < AddNewProduct />
     </>
   )
 }
