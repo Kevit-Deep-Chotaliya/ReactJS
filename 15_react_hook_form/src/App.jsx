@@ -6,12 +6,15 @@ function App() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
+    reset
   } = useForm();
 
   async function onSubmit(data) {
 
     await new Promise((resolve) => setTimeout(resolve, 5000))
     console.log("submitting the form", data)
+
+    reset()
   }
 
   return (
