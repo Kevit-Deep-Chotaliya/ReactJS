@@ -27,11 +27,22 @@ export const productsApi = createApi({
                 headers: { "Content-Type": "Application/json" },
                 body: newProduct
             })
+        }),
+
+        //Update an existing product
+
+        updateProduct: builder.mutation({
+            query: ({ id, updatedProduct }) => ({
+                url: `/products/${id}`,
+                method: "PUT",
+                headers: { "Content-Type": "Application/json" },
+                body: updatedProduct
+            })
         })
     })
 })
 
-export const { useGetAllProductsQuery, useGetProductByIdQuery, useAddNewProductMutation } = productsApi
+export const { useGetAllProductsQuery, useGetProductByIdQuery, useAddNewProductMutation, useUpdateProductMutation } = productsApi
 
 
 

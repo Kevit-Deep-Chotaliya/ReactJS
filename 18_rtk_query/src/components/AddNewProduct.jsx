@@ -37,7 +37,7 @@ const AddNewProduct = () => {
             <h2>{data?.title}</h2>
             <h5>{data?.description}</h5>
 
-            <button onClick={handleAddProduct}>Add New Proudct</button>
+            <button onClick={handleAddProduct} disabled={isLoading}>Add New Proudct</button>
         </div>
     )
 }

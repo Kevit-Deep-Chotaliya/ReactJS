@@ -2,9 +2,9 @@ import { useGetProductByIdQuery } from "../app/service/dummyData"
 
 const SpecificProduct = () => {
 
-    const { data, isError, isLoading } = useGetProductByIdQuery(2);
+    const { data, error, isLoading } = useGetProductByIdQuery(1);
 
-    if (isError) {
+    if (error) {
         return <h1>Error...</h1>
     }
 
