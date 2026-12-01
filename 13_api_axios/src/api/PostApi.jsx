@@ -4,6 +4,30 @@ const api = axios.create({
     baseURL: "https://jsonplaceholder.typicode.com",
 });
 
+api.interceptors.request.use(
+    (config) => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
+        }
+        config.headers["Content-Type"] = "application/json";
+        config.headers["X-Custom-Header"] = "react-axios-demo";
+        config.headers["Channel-Name"] = "Final"
+        return config;
+    },
+    
+    (error) => Promise.reject(error)
+);
+
+
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        console.error("API Error: ",error.response?.status,error.message);
+        return Promise.reject(error);
+    }
+)
+
 //GET method
 
 export const getPost = () => {
@@ -27,6 +51,8 @@ export const addPost = (post) => {
 export const updateData = (id, post) => {
     return api.put(`/posts/${id}`, post)
 }
+
+
 
 
 
