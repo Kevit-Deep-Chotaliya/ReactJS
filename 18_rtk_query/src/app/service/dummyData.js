@@ -9,12 +9,18 @@ export const productsApi = createApi({
         //Get all Products (Reading)
 
             getAllProducts: builder.query({
-                query: () => "/products",
+                query: () => "/products",  // RTK create a hook like `use${GetAllProducts}Query`
+            }),
+
+        // Get Specific product by id
+
+            getProductById: builder.query({
+                query: (id) => `/products/${id}`  //RTK create a hook like `use${GetProductById}Query`
             })
     })
 })
 
-export const { useGetAllProductsQuery } = productsApi
+export const { useGetAllProductsQuery, useGetProductByIdQuery } = productsApi
 
 
 

@@ -12,12 +12,21 @@ const AllProducts = () => {
         return <h1>Loading..</h1>
     }
 
+    console.log(data)
+
     return (
-        <div>
+
+        <div className="container">
             {data?.products.map((p) => (
-                <h1 key={p.id}>{p.title}</h1>
+                <div className="sub-container" key={p.id}>
+                    <h1>{p.title}</h1>
+                    <p>{p.description}</p>
+                    <h3>{p.category}</h3>
+                    <img className="image" src={p.thumbnail} alt={p.title} />
+                </div>
             ))}
         </div>
+
     )
 
 }
