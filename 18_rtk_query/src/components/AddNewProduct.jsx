@@ -29,7 +29,6 @@ const AddNewProduct = () => {
         }
     }
 
-
     return (
 
         <div>
