@@ -38,11 +38,20 @@ export const productsApi = createApi({
                 headers: { "Content-Type": "Application/json" },
                 body: updatedProduct
             })
+        }),
+
+        //delete a product
+
+        deleteProduct: builder.mutation({
+            query: (id) => ({
+                url: `/products/${id}`,
+                method: "DELETE"
+            })
         })
     })
 })
 
-export const { useGetAllProductsQuery, useGetProductByIdQuery, useAddNewProductMutation, useUpdateProductMutation } = productsApi
+export const { useGetAllProductsQuery, useGetProductByIdQuery, useAddNewProductMutation, useUpdateProductMutation, useDeleteProductMutation } = productsApi
 
 
 
