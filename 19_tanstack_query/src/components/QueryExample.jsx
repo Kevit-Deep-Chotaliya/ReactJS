@@ -20,6 +20,7 @@ const QueryExample = () => {
                 }
                 const data = await res.json();
                 setPosts(data)
+                
             } catch (err) {
                 setError(err);
             } finally {

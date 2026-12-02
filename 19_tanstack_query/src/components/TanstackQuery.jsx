@@ -28,6 +28,7 @@ const TanstackQuery = () => {
 
             <button onClick={() => setIsLoadData(true)}>Load Data</button>
             <button onClick={() => refetch(3)}>refetch</button>
+            
 
             {posts && posts.map((p) => (
                 <div key={p.id} className="card">
