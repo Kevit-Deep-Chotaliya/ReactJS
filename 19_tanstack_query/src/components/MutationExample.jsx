@@ -13,12 +13,14 @@ const MutationExample = () => {
 
     const [title, setTitle] = useState("");
     const [body, setBody] = useState("");
+    const [PostID, setPostID] = useState("");
 
     const { mutate,
         data: newPost,
         isPending,
         isError,
-        error
+        error,
+        isSuccess,
     } = useMutation({ mutationFn: createPost })
 
     return (
@@ -30,23 +32,33 @@ const MutationExample = () => {
                 placeholder="Post title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
+
             />
             <textarea
                 placeholder="Post body"
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
             />
+            <input
+                placeholder="Post ID"
+                type="PostID"
+                value={PostID}
+                onChange={(e) => setPostID(e.target.value)}
+            />
 
-            <button onClick={() => mutate({ title, body, userId: 1 })}>Create Post</button>
+            <button onClick={() => mutate({ title, body, PostID, userId: 1 })}>Create Post</button>
 
             {isPending && <h2>Creating a Post...</h2>}
 
             {isError && <p>Something went wrong: {error.message}</p>}
 
+            {isSuccess && <h5>Post created successfully!!</h5>}
+
             {newPost && (
                 <div className="card">
                     <h4>{newPost.title}</h4>
                     <p>{newPost.body}</p>
+                    <h4>{newPost.PostID}</h4>
                 </div>
             )}
         </div>

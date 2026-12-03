@@ -14,6 +14,7 @@ function PostList() {
         refetchOnReconnect: true
         // refetchInterval: 1000 * 2
     })
+
     return (
         <div>
             {isLoading && <h2>Loading...</h2>}
@@ -34,6 +35,7 @@ const CachingExample = () => {
     const queryClient = useQueryClient();
 
     function invalidatePosts() {
+
         queryClient.invalidateQueries({
             queryKey: ["posts"]
         })

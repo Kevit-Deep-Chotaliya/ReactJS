@@ -1,13 +1,21 @@
-import Demo from './demo.jsx';
+import { useState } from 'react';
 
 function App() {
 
-  const value = "From React!!"
+  const [visible, setVisible] = useState(false)
+
+  const toggleVisibility = () => {
+    setVisible(!visible);
+  }
 
   return (
     <>
-      <Demo />
-      <h1>Hello world {value}</h1>
+      <h2>Toggle Visibility</h2>
+      <button onClick={toggleVisibility}>
+        {visible ? "Hide" : "show"}
+      </button>
+
+      {visible && <p>Hello, How are you.???</p>}
     </>
 
   )

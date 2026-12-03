@@ -6,7 +6,7 @@ const areEqual = (prevDeps, nextDeps) => {
     if (prevDeps.length != nextDeps.length) return false;
 
     for (let i = 0; i < prevDeps.length; i++) {
-        if (prevDeps[i] != nextDeps[i]) {
+        if (!Object.is(prevDeps[i], nextDeps[i])) {
             return false;
         }
     }
@@ -27,13 +27,13 @@ const useCustomMemo = (cb, deps) => {
             deps
         }
     }
-    //Cleanup Logic
+    // //Cleanup Logic
 
-    useEffect(() => {
-        return () => {
-            memoizedRef.current = null;
-        }
-    }, [])
+    // useEffect(() => {
+    //     return () => {
+    //         memoizedRef.current = null;
+    //     }
+    // }, [])
     //return a memoized value (if any)
 
     return memoizedRef.current.value;
