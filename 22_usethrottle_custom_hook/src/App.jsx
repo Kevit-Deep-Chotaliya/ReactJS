@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import './App.css'
-import useThrottle  from './hooks/use-throttle.js'
+import useThrottle from './hooks/use-throttle.js'
 
 function App() {
 
@@ -18,7 +18,7 @@ function App() {
     //Any expensive operation or an API call
   }
 
-  const throttledHandleReszie = useThrottle(handleRezise, 10000);
+  const throttledHandleReszie = useThrottle(handleRezise, 800);
 
   useEffect(() => {
     window.addEventListener("resize", throttledHandleReszie);

@@ -16,11 +16,10 @@ const useThrottle = (value, delay) => {
             }
         }, delay - (Date.now() - lastExecuted.current))
 
-        return (() => {
-            clearTimeout(handler);
+        return(() => {
+            clearInterval(handler);
         })
-
-    },[delay, value])
+    }, [delay, value])
 
     return throttledValue;
 }

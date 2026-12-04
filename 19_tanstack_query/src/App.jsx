@@ -8,10 +8,10 @@ function App() {
 
   return (
     <>
-      {/* <QueryExample /> */}
+      <QueryExample />
       {/* <TanstackQuery /> */}
       {/* < MutationExample /> */}
-      <CachingExample />
+      {/* <CachingExample /> */}
 
     </>
   )
