@@ -1,11 +1,18 @@
 import { useState } from "react"
 import { FaChevronDown, FaChevronUp} from "react-icons/fa";
 
-const Accordion = () => {
+const Accordion = ({ items }) => {
     return (
-        <div>
+        <div className="accordion">
             {items.map((item, index) => {
-                return <div key={index}></div>
+                return <div key={index} className="accordion-item">
+                    <button className="accordion-title">
+                        {item.title}
+                    </button>  
+                    <div className="accordion-content">
+                        {item.content}
+                    </div>
+                </div>
             })}
         </div>
     )
