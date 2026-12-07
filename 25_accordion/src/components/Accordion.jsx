@@ -3,15 +3,20 @@ import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 
 const Accordion = ({ items }) => {
 
-    const [openIndex, setOpenIndex] = useState(2);
+    const [openIndex, setOpenIndex] = useState(null);
 
-    return (
+    const handleToggle = (index) => {
+        setOpenIndex( openIndex == index ? null : index )
+    }
+
+    return !items || (items.length === 0) ? "No items available" : (
         <div className="accordion">
             {items.map((item, index) => {
                 return <div key={index} className="accordion-item">
-                    <button className="accordion-title">
+                    <button className="accordion-title" onClick={() => handleToggle(index)}>
                         {item.title}
-                        <FaChevronDown className="icon-down" />
+                        { openIndex == index ? <FaChevronUp className="right" /> :  <FaChevronDown className="right" /> }
+                       
                     </button>
                     {openIndex === index && <div className="accordion-content">
                         {item.content}
