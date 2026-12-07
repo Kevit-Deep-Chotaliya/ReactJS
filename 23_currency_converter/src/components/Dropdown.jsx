@@ -1,13 +1,14 @@
-import { HiOutlineStar, HiOutlineSwitchHorizontal } from "react-icons/hi";
+import { HiOutlineStar, HiStar } from "react-icons/hi";
 
 const CurrencyDropdown = ({
     currencies,
     currency,
     setCurrency,
-    favorite,
+    favorites,
     handleFavorite,
     title = " "
 }) => {
+    const isFavorite = (curr) => favorites.includes(curr);
     return (
         <div>
             <label
@@ -21,15 +22,34 @@ const CurrencyDropdown = ({
                     className="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none 
                         focus:ring-2 focus:ring-indigo-500">
 
+                    {favorites.map((currency) => {
+                        return (
+                            <option
+                                value={currency}
+                                key={currency}
+                                className="bg-gray-300">
+                                {currency}
+                            </option>
+                        )
+                    })}
 
                     <hr />
-                    {currencies?.map((currency) => {
-                        return <option value={currency} id={currency}>{currency}</option>
-                    })}
+                    {currencies
+                        .filter((c) => !favorites.includes(c))
+                        .map((currency) => {
+                            return (
+                                <option
+                                    value={currency}
+                                    key={currency}>
+                                    {currency}
+                                </option>
+                            )
+                        })}
+
                 </select>
 
                 <button onClick={() => handleFavorite(currency)} className="absolute inset-y-0 right-0 pr-5 flex items-center text-sm leading-5">
-                    <HiOutlineStar />
+                    {isFavorite(currency) ? <HiStar /> : <HiOutlineStar />}
                 </button>
             </div>
         </div>
