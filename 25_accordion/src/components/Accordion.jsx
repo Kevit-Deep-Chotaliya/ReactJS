@@ -6,7 +6,7 @@ const Accordion = ({ items }) => {
     const [openIndex, setOpenIndex] = useState(null);
 
     const handleToggle = (index) => {
-        setOpenIndex( openIndex == index ? null : index )
+        setOpenIndex(openIndex == index ? null : index)
     }
 
     return !items || (items.length === 0) ? "No items available" : (
@@ -15,8 +15,8 @@ const Accordion = ({ items }) => {
                 return <div key={index} className="accordion-item">
                     <button className="accordion-title" onClick={() => handleToggle(index)}>
                         {item.title}
-                        { openIndex == index ? <FaChevronUp className="right" /> :  <FaChevronDown className="right" /> }
-                       
+                        {openIndex == index ? <FaChevronUp className="right" /> : <FaChevronDown className="right" />}
+
                     </button>
                     {openIndex === index && <div className="accordion-content">
                         {item.content}
