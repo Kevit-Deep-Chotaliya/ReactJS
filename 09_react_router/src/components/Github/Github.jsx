@@ -1,22 +1,17 @@
-import { useLoaderData } from "react-router-dom";
+import { useAsyncValue, useLoaderData } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function Github() {
 
     const data = useLoaderData();
-    // const [data, setData] = useState([]);
-
-    // useEffect(() => {
-    //     fetch("http://api.github.com/users/Deep1704")
-    //         .then(Response => Response.json())
-    //         .then(data => {
-    //             setData(data)
-    //         })
-    // }, [])
+    const navigate = useNavigate();
 
     return (
         <div className='text-center m-4 p-4 bg-amber-200 text-amber-900 text-2xl'>
             Github Followers: {data.followers}
-            <img className='mx-auto'src={data.avatar_url} alt='Github Profile Picture' width={300} />
+            <img className='mx-auto' src={data.avatar_url} alt='Github Profile Picture' width={300} />
+
+            <button onClick={() => navigate(1) }>Go to Home</button>
 
         </div>
     )

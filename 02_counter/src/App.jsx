@@ -4,6 +4,7 @@ import './App.css'
 function App() {
 
   let [counter, setCounter] = useState(5);
+  const [n, setN] = useState(0);
 
   const addValue = () => {
     if (counter < 20) {
@@ -42,6 +43,12 @@ function App() {
       <br />
       <button onClick={resetValue}>Reset</button>
       <p>footer: {counter}</p>
+
+      <button onClick={() => {
+        setN(n + 1);
+        console.log(n);
+      }
+      }>{n}</button>
     </>
   )
 }
